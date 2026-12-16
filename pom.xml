@@ -17,7 +17,7 @@
         <!-- override parent pom if needed -->
         <!--version.magnolia>6.4.2</version.magnolia-->
 
-        <qrgen.version>3.0.1</qrgen.version>
+        <zxing.version>3.5.4</zxing.version>
     </properties>
 
     <dependencies>
@@ -47,9 +47,14 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.kenglxn.QRGen</groupId>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>${zxing.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
             <artifactId>javase</artifactId>
-            <version>${qrgen.version}</version>
+            <version>${zxing.version}</version>
         </dependency>
 
         <dependency>
@@ -82,51 +87,6 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-install-plugin</artifactId>
-                <version>3.2.0</version>
-                <executions>
-                    <execution>
-                        <id>install-qrgen-pom</id>
-                        <phase>clean</phase>
-                        <configuration>
-                            <file>${basedir}/libs/qrgen-parent-3.0.1.pom</file>
-                            <pomFile>${basedir}/libs/qrgen-parent-3.0.1.pom</pomFile>
-                        </configuration>
-                        <goals>
-                            <goal>install-file</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>install-qrgen-core</id>
-                        <phase>clean</phase>
-                        <configuration>
-                            <file>${basedir}/libs/core-3.0.1.jar</file>
-                            <pomFile>${basedir}/libs/core-3.0.1.pom</pomFile>
-                        </configuration>
-                        <goals>
-                            <goal>install-file</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>install-qrgen-javase</id>
-                        <phase>clean</phase>
-                        <configuration>
-                            <file>${basedir}/libs/javase-3.0.1.jar</file>
-                            <pomFile>${basedir}/libs/javase-3.0.1.pom</pomFile>
-                        </configuration>
-                        <goals>
-                            <goal>install-file</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
 
     <profiles>
         <profile>

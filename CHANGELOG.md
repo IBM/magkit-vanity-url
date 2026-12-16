@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 - upgrade module to Magnolia 6.4
+- replace QRGen (not available on Maven Central) by ZXing for QR code generation; remove local `libs` workaround
 
 ## [1.7.0] - 2024-12-10
 

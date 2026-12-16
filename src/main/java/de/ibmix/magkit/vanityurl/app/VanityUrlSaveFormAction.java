@@ -23,6 +23,7 @@ package de.ibmix.magkit.vanityurl.app;
 import com.machinezoo.noexception.Exceptions;
 import com.vaadin.ui.Notification;
 import de.ibmix.magkit.vanityurl.PreviewImageConfig;
+import de.ibmix.magkit.vanityurl.QrCodeGenerator;
 import de.ibmix.magkit.vanityurl.VanityUrlModule;
 import de.ibmix.magkit.vanityurl.VanityUrlService;
 import info.magnolia.cms.core.FileSystemHelper;
@@ -44,7 +45,6 @@ import info.magnolia.ui.editor.EditorView;
 import info.magnolia.ui.observation.DatasourceObservation;
 import jakarta.inject.Inject;
 import jakarta.inject.Provider;
-import net.glxn.qrgen.javase.QRCode;
 import org.apache.jackrabbit.value.ValueFactoryImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -202,9 +202,9 @@ public class VanityUrlSaveFormAction extends SaveDetailSubAppAction<Node> {
 
         try (FileOutputStream outputStream = new FileOutputStream(tmpQrCodeFile)) {
             if (imageType == SVG) {
-                QRCode.from(url).svg(outputStream);
+                QrCodeGenerator.writeSvg(url, outputStream);
             } else {
-                QRCode.from(url).withSize(QR_WIDTH, QR_HEIGHT).writeTo(outputStream);
+                QrCodeGenerator.writePng(url, QR_WIDTH, outputStream);
             }
             outputStream.flush();
         } catch (IOException e) {
